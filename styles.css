@@ -21,7 +21,7 @@ body {
   min-height: 100vh;
   font-family: 'Montserrat', sans-serif;
   color: var(--texto-oscuro);
-  padding: 16px 12px 36px;
+  padding: 16px 12px 95px;
 }
 
 .carta-wrapper {
@@ -62,7 +62,6 @@ body {
   text-shadow: 0 2px 4px rgba(0,0,0,0.25);
 }
 
-/* CENEFA TRICOLOR SUTIL */
 .cenefa-mexicana {
   display: flex;
   justify-content: center;
@@ -107,7 +106,7 @@ body {
   box-shadow: 0 4px 10px rgba(0,0,0,0.18);
 }
 
-/* HOJA CON TEXTURA DE PAPEL ARTESANAL Y DOBLE MARCO DORADO */
+/* HOJA CON TEXTURA DE PAPEL Y MARCO DORADO */
 .hoja-menu {
   background-color: var(--crema-papel);
   background-image: 
@@ -128,7 +127,6 @@ body {
   padding: 18px 14px 14px;
 }
 
-/* EFECTO DE GIRO DE PÁGINA */
 .page-turn {
   animation: flipPage 0.42s cubic-bezier(0.22, 1, 0.36, 1);
   transform-origin: left center;
@@ -178,7 +176,6 @@ body {
   border: 1px solid #a5d6a7;
 }
 
-/* FOTOS DECORATIVAS DE SECCIÓN */
 .galeria-seccion {
   display: flex;
   justify-content: center;
@@ -224,7 +221,7 @@ body {
 
 .item-linea-principal {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 6px;
 }
@@ -233,25 +230,24 @@ body {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 
 .item-nombre {
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   font-weight: 800;
   color: var(--texto-oscuro);
 }
 
-/* SELLO TIPO ESTAMPILLA PARA DESTACADOS */
 .sello-destacado {
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
   color: var(--rojo-titulo);
   border: 1.5px solid var(--rojo-titulo);
   background: rgba(198, 40, 40, 0.06);
-  padding: 1px 6px;
+  padding: 1px 5px;
   border-radius: 4px;
   transform: rotate(-1.5deg);
   display: inline-block;
@@ -261,22 +257,86 @@ body {
   flex: 1;
   border-bottom: 2px dotted #cbb394;
   margin: 0 4px;
-  min-width: 16px;
+  min-width: 10px;
+}
+
+.precio-accion-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .item-precio {
-  font-size: 1.04rem;
+  font-size: 1rem;
   font-weight: 800;
   color: var(--verde-mexico);
   background: #e8f5e9;
-  padding: 2px 10px;
+  padding: 2px 9px;
   border-radius: 12px;
   border: 1px solid #c8e6c9;
   white-space: nowrap;
 }
 
+/* BOTÓN DISCRETO + DE CALCULADORA */
+.btn-sumar-discreto {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid var(--dorado);
+  background: var(--blanco);
+  color: var(--naranja-oscuro);
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+.btn-sumar-discreto:active {
+  transform: scale(0.9);
+  background: var(--dorado);
+  color: var(--blanco);
+}
+
+/* BOTÓN DISCRETO - PARA RESTAR */
+.btn-restar-discreto {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid #d7c3a8;
+  background: #fdf8ef;
+  color: var(--rojo-titulo);
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.btn-restar-discreto:active {
+  transform: scale(0.9);
+  background: var(--rojo-titulo);
+  color: var(--blanco);
+}
+
+.badge-cantidad {
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: var(--naranja-oscuro);
+  color: var(--blanco);
+  padding: 1px 6px;
+  border-radius: 10px;
+}
+
 .item-desc {
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   color: var(--texto-suave);
   margin-top: 3px;
   font-weight: 500;
@@ -321,7 +381,7 @@ body {
   margin-top: 8px;
 }
 
-/* BOTÓN DE WHATSAPP AL FINAL */
+/* BOTÓN DE WHATSAPP GENERAL */
 .whatsapp-cta-box {
   margin-top: 16px;
   text-align: center;
@@ -335,18 +395,80 @@ body {
   width: 100%;
   background: #25d366;
   color: var(--blanco);
-  text-decoration: none;
+  border: 2px solid var(--blanco);
+  font-family: 'Montserrat', sans-serif;
   font-weight: 800;
   font-size: 1rem;
   padding: 14px 20px;
   border-radius: 18px;
-  border: 2px solid var(--blanco);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
-  transition: transform 0.2s ease;
+  cursor: pointer;
 }
 
-.btn-whatsapp-carta:active {
-  transform: scale(0.98);
+/* BARRA FLOTANTE DE CALCULADORA */
+.calc-bar {
+  position: fixed;
+  bottom: 14px;
+  left: 12px;
+  right: 12px;
+  max-width: 536px;
+  margin: 0 auto;
+  background: var(--texto-oscuro);
+  color: var(--blanco);
+  padding: 10px 14px;
+  border-radius: 18px;
+  border: 2px solid var(--dorado);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+  z-index: 200;
+}
+
+.calc-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.calc-info span {
+  font-size: 0.72rem;
+  color: #ffe082;
+  font-weight: 600;
+}
+
+.calc-info strong {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.calc-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-limpiar {
+  background: rgba(255,255,255,0.15);
+  color: var(--blanco);
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-pedir-calc {
+  background: #25d366;
+  color: var(--blanco);
+  border: none;
+  padding: 9px 15px;
+  border-radius: 12px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 0.88rem;
+  cursor: pointer;
 }
 
 .hidden { display: none !important; }
+ 

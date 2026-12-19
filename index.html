@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f57c00" />
   <title>Tacos Los Primos - Carta Digital</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="logo.jpg" />
   <link rel="preconnect" href="https://googleapis.com">
   <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
@@ -54,11 +57,23 @@
       </div>
     </main>
 
-    <!-- BOTÓN DIRECTO A WHATSAPP -->
-    <div class="whatsapp-cta-box">
+    <!-- BOTÓN GENERAL DE WHATSAPP (SI NO HAN SUMADO NADA) -->
+    <div id="whatsappGeneralBox" class="whatsapp-cta-box">
       <button id="whatsappBtn" type="button" class="btn-whatsapp-carta">
         <span>📲</span> Ordenar por WhatsApp
       </button>
+    </div>
+  </div>
+
+  <!-- BARRA FLOTANTE DISCRETA DE CALCULADORA (APARECE AL TOCAR +) -->
+  <div id="calcBar" class="calc-bar hidden">
+    <div class="calc-info">
+      <span id="calcResumen">0 platillos</span>
+      <strong id="calcTotal">$0</strong>
+    </div>
+    <div class="calc-actions">
+      <button id="limpiarCuentaBtn" type="button" class="btn-limpiar" title="Borrar cuenta">✕</button>
+      <button id="enviarPedidoCalcBtn" type="button" class="btn-pedir-calc">📲 Pedir</button>
     </div>
   </div>
 
