@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tacos Los Primos - Carta Digital</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="carta-wrapper">
+    <!-- ENCABEZADO -->
+    <header class="carta-header">
+      <div class="logo-halo">
+        <img src="logo.jpg" alt="Tacos Los Primos" class="logo-carta" />
+      </div>
+      <p class="subtitulo-carta">• AUTÉNTICO SABOR MEXICANO •</p>
+      <div class="cenefa-mexicana">
+        <span class="verde"></span>
+        <span class="blanco"></span>
+        <span class="rojo"></span>
+      </div>
+    </header>
+
+    <!-- NAVEGACIÓN DE PÁGINAS -->
+    <nav class="paginas-nav" id="categoryTabs">
+      <button class="pag-btn active" data-category="tacos">Tacos</button>
+      <button class="pag-btn" data-category="chilaquiles">Chilaquiles y Enchiladas</button>
+      <button class="pag-btn" data-category="dorados">Dorados y Flautas</button>
+      <button class="pag-btn" data-category="pozole">Pozole</button>
+      <button class="pag-btn" data-category="bebidas">Bebidas</button>
+    </nav>
+
+    <!-- HOJA DE MENÚ -->
+    <main id="hojaMenu" class="hoja-menu page-turn">
+      <div class="marco-interior">
+        <div class="hoja-header">
+          <h2 id="tituloSeccion">TACOS</h2>
+          <div id="avisoSeccion" class="aviso-seccion hidden"></div>
+        </div>
+
+        <div id="galeriaSeccion" class="galeria-seccion"></div>
+        <div id="listaPlatillos" class="lista-platillos"></div>
+
+        <footer class="hoja-footer">
+          <button id="prevPage" class="nav-arrow">← Anterior</button>
+          <span id="pageIndicator" class="page-indicator">Página 1 de 5</span>
+          <button id="nextPage" class="nav-arrow">Siguiente →</button>
+        </footer>
+
+        <p class="swipe-hint">Desliza para cambiar de página</p>
+      </div>
+    </main>
+
+    <!-- BOTÓN DIRECTO A WHATSAPP -->
+    <div class="whatsapp-cta-box">
+      <button id="whatsappBtn" type="button" class="btn-whatsapp-carta">
+        <span>📲</span> Ordenar por WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
