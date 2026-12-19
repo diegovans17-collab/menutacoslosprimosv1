@@ -1,0 +1,352 @@
+:root {
+  --naranja-fondo: #f57c00;
+  --naranja-oscuro: #d84315;
+  --crema-papel: #fdf8ef;
+  --blanco: #ffffff;
+  --rojo-titulo: #c62828;
+  --verde-mexico: #1b6b3a;
+  --dorado: #d4a338;
+  --texto-oscuro: #2b1d0e;
+  --texto-suave: #6d5843;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle at top, #ff9800 0%, #ef6c00 58%, #e65100 100%);
+  min-height: 100vh;
+  font-family: 'Montserrat', sans-serif;
+  color: var(--texto-oscuro);
+  padding: 16px 12px 36px;
+}
+
+.carta-wrapper {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* ENCABEZADO */
+.carta-header {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.logo-halo {
+  display: inline-block;
+  padding: 4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffe082, #d4a338);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+.logo-carta {
+  display: block;
+  width: 114px;
+  height: 114px;
+  object-fit: contain;
+  background: var(--blanco);
+  border-radius: 50%;
+  padding: 5px;
+}
+
+.subtitulo-carta {
+  color: var(--blanco);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  margin-top: 8px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.25);
+}
+
+/* CENEFA TRICOLOR SUTIL */
+.cenefa-mexicana {
+  display: flex;
+  justify-content: center;
+  width: 140px;
+  height: 4px;
+  margin: 7px auto 0;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.18);
+}
+.cenefa-mexicana .verde { flex: 1; background: var(--verde-mexico); }
+.cenefa-mexicana .blanco { flex: 1; background: var(--blanco); }
+.cenefa-mexicana .rojo { flex: 1; background: var(--rojo-titulo); }
+
+/* PESTAÑAS DE PÁGINAS */
+.paginas-nav {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scrollbar-width: none;
+}
+.paginas-nav::-webkit-scrollbar { display: none; }
+
+.pag-btn {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--blanco);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.pag-btn.active {
+  background: var(--crema-papel);
+  color: var(--rojo-titulo);
+  border-color: var(--dorado);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+}
+
+/* HOJA CON TEXTURA DE PAPEL ARTESANAL Y DOBLE MARCO DORADO */
+.hoja-menu {
+  background-color: var(--crema-papel);
+  background-image: 
+    radial-gradient(rgba(212, 163, 56, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(139, 90, 43, 0.05) 1px, transparent 0);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  border-radius: 20px;
+  padding: 8px;
+  border: 3px solid var(--dorado);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  touch-action: pan-y;
+}
+
+.marco-interior {
+  border: 1.5px solid rgba(212, 163, 56, 0.65);
+  border-radius: 14px;
+  padding: 18px 14px 14px;
+}
+
+/* EFECTO DE GIRO DE PÁGINA */
+.page-turn {
+  animation: flipPage 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: left center;
+}
+
+@keyframes flipPage {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) rotateY(-10deg) translateX(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateY(0deg) translateX(0);
+  }
+}
+
+.hoja-header {
+  text-align: center;
+  border-bottom: 2px dashed var(--dorado);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.hoja-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: var(--rojo-titulo);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.aviso-seccion {
+  margin-top: 8px;
+  background: #ffe0b2;
+  color: #8d2f00;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.aviso-seccion.disponible-hoy {
+  background: #e8f5e9;
+  color: var(--verde-mexico);
+  border: 1px solid #a5d6a7;
+}
+
+/* FOTOS DECORATIVAS DE SECCIÓN */
+.galeria-seccion {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.galeria-seccion img {
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--dorado);
+  box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+}
+
+.galeria-seccion.single img {
+  width: 160px;
+  height: 130px;
+  border-radius: 16px;
+}
+
+/* FILAS ESTILO CARTA */
+.subcategoria-titulo {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--naranja-oscuro);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 16px 0 8px;
+  border-left: 4px solid var(--rojo-titulo);
+  padding-left: 8px;
+}
+
+.item-fila {
+  padding: 9px 0;
+  border-bottom: 1px dotted #d7c3a8;
+}
+
+.item-fila:last-child {
+  border-bottom: none;
+}
+
+.item-linea-principal {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.item-nombre-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.item-nombre {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--texto-oscuro);
+}
+
+/* SELLO TIPO ESTAMPILLA PARA DESTACADOS */
+.sello-destacado {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--rojo-titulo);
+  border: 1.5px solid var(--rojo-titulo);
+  background: rgba(198, 40, 40, 0.06);
+  padding: 1px 6px;
+  border-radius: 4px;
+  transform: rotate(-1.5deg);
+  display: inline-block;
+}
+
+.item-puntos {
+  flex: 1;
+  border-bottom: 2px dotted #cbb394;
+  margin: 0 4px;
+  min-width: 16px;
+}
+
+.item-precio {
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--verde-mexico);
+  background: #e8f5e9;
+  padding: 2px 10px;
+  border-radius: 12px;
+  border: 1px solid #c8e6c9;
+  white-space: nowrap;
+}
+
+.item-desc {
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+  margin-top: 3px;
+  font-weight: 500;
+}
+
+/* PAGINACIÓN INFERIOR */
+.hoja-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 2px dashed var(--dorado);
+}
+
+.nav-arrow {
+  background: var(--rojo-titulo);
+  color: var(--blanco);
+  border: none;
+  padding: 7px 14px;
+  border-radius: 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nav-arrow:disabled {
+  background: #ccc;
+  cursor: default;
+}
+
+.page-indicator {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--texto-suave);
+}
+
+.swipe-hint {
+  text-align: center;
+  font-size: 0.7rem;
+  color: #9c866e;
+  margin-top: 8px;
+}
+
+/* BOTÓN DE WHATSAPP AL FINAL */
+.whatsapp-cta-box {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.btn-whatsapp-carta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background: #25d366;
+  color: var(--blanco);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 14px 20px;
+  border-radius: 18px;
+  border: 2px solid var(--blanco);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s ease;
+}
+
+.btn-whatsapp-carta:active {
+  transform: scale(0.98);
+}
+
+.hidden { display: none !important; }
