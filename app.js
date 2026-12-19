@@ -8,12 +8,13 @@ const seccionesMenu = [
       { nombre: "BISTEC", desc: "(con papas a la francesa y nopal)", precio: "$35", destacado: true },
       { nombre: "CAMPECHANO", desc: "(con papas a la francesa y nopal)", precio: "$37", destacado: true },
       { nombre: "LONGANIZA", desc: "(con papas a la francesa y nopal)", precio: "$35" },
-      { nombre: "CECINA", desc: "(con papas a la francesa y nopal)", precio: "$37" },
+      { nombre: "CECINA", desc: "(con aguacate)", precio: "$37" },
       { nombre: "ENCHILADA", desc: "(con papas a la francesa y nopal)", precio: "$37" },
       { nombre: "PECHUGA", desc: "(con papas a la francesa y nopal)", precio: "$37" },
       { nombre: "ARRACHERA", desc: "(con papas a la francesa y nopal)", precio: "$37", destacado: true },
       { subtitulo: "EXTRAS" },
-      { nombre: "QUESO", desc: "Porción extra para tus tacos", precio: "$13" }
+      { nombre: "QUESO", desc: "Porción extra para tus tacos", precio: "$13" },
+      { nombre: "UNICEL", desc: "Pedir para llevar lo ya consumido en local", precio: "$5" }
     ]
   },
   {
@@ -39,13 +40,12 @@ const seccionesMenu = [
     items: [
       { subtitulo: "RICOS TACOS DORADOS" },
       { nombre: "POLLO", desc: "Crujientes con lechuga, crema y queso", precio: "$70", destacado: true },
-      { nombre: "PAPA", desc: "Crujientes con lechuga, crema y queso", precio: "$70" },
       { nombre: "QUESO", desc: "Crujientes con lechuga, crema y queso", precio: "$70" },
       { nombre: "CARNE", desc: "Crujientes con lechuga, crema y queso", precio: "$75", destacado: true },
       { nombre: "COMBINADA", desc: "Surtidos a tu elección", precio: "$80", destacado: true },
       { subtitulo: "FLAUTAS" },
-      { nombre: "PAPA, QUESO O POLLO", desc: "Orden doradita con crema y queso", precio: "$75", destacado: true },
-      { nombre: "AHOGADAS (PAPA, QUESO O POLLO)", desc: "Bañadas en salsa especial", precio: "$80", destacado: true },
+      { nombre: "QUESO O POLLO", desc: "Orden doradita con crema y queso", precio: "$75", destacado: true },
+      { nombre: "AHOGADAS (QUESO O POLLO)", desc: "Bañadas en salsa especial", precio: "$80", destacado: true },
       { nombre: "DE CARNE", desc: "Orden doradita con crema y queso", precio: "$80", destacado: true },
       { nombre: "AHOGADAS DE CARNE", desc: "Bañadas en salsa especial", precio: "$85", destacado: true },
       { nombre: "COMBINADAS", desc: "Mezcla de tus ingredientes favoritos", precio: "$85", destacado: true }
@@ -69,7 +69,7 @@ const seccionesMenu = [
     items: [
       { nombre: "REFRESCO JARRITO", desc: "Botella de 400 ml (varios sabores)", precio: "$32" },
       { nombre: "COCA-COLA", desc: "Botella de 500 ml bien fría", precio: "$32" },
-      { nombre: "AGUAS DE SABOR", desc: "Embotellada, fresca y natural", precio: "$32" }
+      { nombre: "AGUAS DE SABOR", desc: "Agua Ciel embotellada de sabor", precio: "$32" }
     ]
   }
 ];
@@ -186,11 +186,11 @@ hojaMenu.addEventListener("touchend", (e) => {
 
 renderPagina(0, false);
 
-// BOTÓN DE WHATSAPP (NÚMERO DE PRUEBA)
+// BOTÓN DE WHATSAPP (NÚMERO OFICIAL DEL NEGOCIO)
 const btnWhatsApp = document.getElementById("whatsappBtn");
 if (btnWhatsApp) {
   btnWhatsApp.addEventListener("click", () => {
-    const tel = "5255560915759";
+    const tel = "525560915759";
     const texto = encodeURIComponent("Buenas tardes me gustaria ordenar!!!!");
     const destino = ["https://", "api.", "whatsapp.com", "/send?phone=", tel, "&text=", texto].join("");
     window.open(destino, "_blank");
