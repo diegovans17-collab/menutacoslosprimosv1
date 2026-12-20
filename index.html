@@ -57,7 +57,7 @@
       </div>
     </main>
 
-    <!-- BOTÓN GENERAL DE WHATSAPP (SI NO HAN SUMADO NADA) -->
+    <!-- BOTÓN GENERAL DE WHATSAPP -->
     <div id="whatsappGeneralBox" class="whatsapp-cta-box">
       <button id="whatsappBtn" type="button" class="btn-whatsapp-carta">
         <span>📲</span> Ordenar por WhatsApp
@@ -65,7 +65,7 @@
     </div>
   </div>
 
-  <!-- BARRA FLOTANTE DISCRETA DE CALCULADORA (APARECE AL TOCAR +) -->
+  <!-- BARRA FLOTANTE DISCRETA DE CALCULADORA -->
   <div id="calcBar" class="calc-bar hidden">
     <div class="calc-info">
       <span id="calcResumen">0 platillos</span>
@@ -74,6 +74,28 @@
     <div class="calc-actions">
       <button id="limpiarCuentaBtn" type="button" class="btn-limpiar" title="Borrar cuenta">✕</button>
       <button id="enviarPedidoCalcBtn" type="button" class="btn-pedir-calc">📲 Pedir</button>
+    </div>
+  </div>
+
+  <!-- MODAL ESTILO UBER EATS PARA EDITAR INGREDIENTES -->
+  <div id="ingredientesModal" class="modal-overlay hidden">
+    <div class="modal-sheet">
+      <div class="modal-sheet-header">
+        <div>
+          <h3 id="modalPlatilloNombre">Platillo</h3>
+          <span id="modalPlatilloPrecio" class="modal-precio">$35</span>
+        </div>
+        <button id="cerrarModalBtn" type="button" class="btn-cerrar-modal">✕</button>
+      </div>
+
+      <p class="modal-instruccion">Desmarca los ingredientes que NO desees:</p>
+      <div id="listaCheckboxes" class="lista-checkboxes"></div>
+
+      <input type="text" id="notaExtraInput" class="nota-extra-input" placeholder="Nota opcional (ej. salsa aparte, bien dorados...)" />
+
+      <button id="confirmarPlatilloBtn" type="button" class="btn-confirmar-modal">
+        Agregar a mi pedido
+      </button>
     </div>
   </div>
 

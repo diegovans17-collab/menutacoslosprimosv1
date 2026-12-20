@@ -5,13 +5,13 @@ const seccionesMenu = [
     aviso: "",
     fotos: ["imagenes.jpg/tacos1.jpg", "imagenes.jpg/tacos2.jpg"],
     items: [
-      { nombre: "BISTEC", desc: "(con papas a la francesa y nopal)", precio: 35, destacado: true },
-      { nombre: "CAMPECHANO", desc: "(con papas a la francesa y nopal)", precio: 37, destacado: true },
-      { nombre: "LONGANIZA", desc: "(con papas a la francesa y nopal)", precio: 35 },
-      { nombre: "CECINA", desc: "(con aguacate)", precio: 37 },
-      { nombre: "ENCHILADA", desc: "(con papas a la francesa y nopal)", precio: 37 },
-      { nombre: "PECHUGA", desc: "(con papas a la francesa y nopal)", precio: 37 },
-      { nombre: "ARRACHERA", desc: "(con papas a la francesa y nopal)", precio: 37, destacado: true },
+      { nombre: "BISTEC", desc: "(con papas y nopales)", precio: 35, destacado: true, ingredientes: ["Papas", "Nopales"] },
+      { nombre: "CAMPECHANO", desc: "(con papas y nopales)", precio: 37, destacado: true, ingredientes: ["Papas", "Nopales"] },
+      { nombre: "LONGANIZA", desc: "(con papas y nopales)", precio: 35, ingredientes: ["Papas", "Nopales"] },
+      { nombre: "CECINA", desc: "(con aguacate)", precio: 37, ingredientes: ["Aguacate"] },
+      { nombre: "ENCHILADA", desc: "(con papas y nopales)", precio: 37, ingredientes: ["Papas", "Nopales"] },
+      { nombre: "PECHUGA", desc: "(con papas y nopales)", precio: 37, ingredientes: ["Papas", "Nopales"] },
+      { nombre: "ARRACHERA", desc: "(con papas y nopales)", precio: 37, destacado: true, ingredientes: ["Papas", "Nopales"] },
       { subtitulo: "EXTRAS" },
       { nombre: "QUESO", desc: "Porción extra para tus tacos", precio: 13 },
       { nombre: "UNICEL", desc: "Pedir para llevar lo ya consumido en local", precio: 5 }
@@ -24,12 +24,12 @@ const seccionesMenu = [
     fotos: ["imagenes.jpg/chilaquiles.jpg"],
     items: [
       { subtitulo: "CHILAQUILES" },
-      { nombre: "CON POLLO", desc: "Bañados en salsa con crema, queso y cebolla", precio: 70 },
-      { nombre: "CON HUEVO", desc: "Bañados en salsa con crema, queso y cebolla", precio: 70 },
-      { nombre: "CON BISTEC", desc: "Bañados en salsa con crema, queso y cebolla", precio: 75, destacado: true },
-      { nombre: "CON LONGANIZA", desc: "Bañados en salsa con crema, queso y cebolla", precio: 75 },
+      { nombre: "CON POLLO", desc: "Con pollo, crema, queso y cebolla", precio: 70, ingredientes: ["Pollo", "Crema", "Queso", "Cebolla", "Café", "Bolillo"] },
+      { nombre: "CON HUEVO", desc: "Con huevo, crema, queso y cebolla", precio: 70, ingredientes: ["Huevo", "Crema", "Queso", "Cebolla", "Café", "Bolillo"] },
+      { nombre: "CON BISTEC", desc: "Con bistec, crema, queso y cebolla", precio: 75, destacado: true, ingredientes: ["Bistec", "Crema", "Queso", "Cebolla", "Café", "Bolillo"] },
+      { nombre: "CON LONGANIZA", desc: "Con longaniza, crema, queso y cebolla", precio: 75, ingredientes: ["Longaniza", "Crema", "Queso", "Cebolla", "Café", "Bolillo"] },
       { subtitulo: "ENCHILADAS VERDES" },
-      { nombre: "DE POLLO", desc: "Orden de 4 piezas con crema y queso", precio: 75 }
+      { nombre: "DE POLLO", desc: "Orden de 4 piezas con pollo, lechuga, crema, queso y cebolla", precio: 75, ingredientes: ["Pollo", "Lechuga", "Crema", "Queso", "Cebolla", "Café", "Bolillo"] }
     ]
   },
   {
@@ -39,16 +39,18 @@ const seccionesMenu = [
     fotos: ["imagenes.jpg/flautas.jpg", "imagenes.jpg/flautasahogadas.jpg"],
     items: [
       { subtitulo: "RICOS TACOS DORADOS" },
-      { nombre: "POLLO", desc: "Crujientes con lechuga, crema y queso", precio: 70, destacado: true },
-      { nombre: "QUESO", desc: "Crujientes con lechuga, crema y queso", precio: 70 },
-      { nombre: "CARNE", desc: "Crujientes con lechuga, crema y queso", precio: 75, destacado: true },
-      { nombre: "COMBINADA", desc: "Surtidos a tu elección", precio: 80, destacado: true },
+      { nombre: "POLLO", desc: "Con lechuga, crema, queso, aguacate y jitomate", precio: 70, destacado: true, ingredientes: ["Lechuga", "Crema", "Queso", "Aguacate", "Jitomate"] },
+      { nombre: "QUESO", desc: "Con lechuga, crema, queso, aguacate y jitomate", precio: 70, ingredientes: ["Lechuga", "Crema", "Queso", "Aguacate", "Jitomate"] },
+      { nombre: "CARNE", desc: "Con lechuga, crema, queso, aguacate y jitomate", precio: 75, destacado: true, ingredientes: ["Lechuga", "Crema", "Queso", "Aguacate", "Jitomate"] },
+      { nombre: "COMBINADA", desc: "Con lechuga, crema, queso, aguacate y jitomate", precio: 80, destacado: true, ingredientes: ["Lechuga", "Crema", "Queso", "Aguacate", "Jitomate"] },
       { subtitulo: "FLAUTAS" },
-      { nombre: "QUESO O POLLO", desc: "Orden doradita con crema y queso", precio: 75, destacado: true },
-      { nombre: "AHOGADAS (QUESO O POLLO)", desc: "Bañadas en salsa especial", precio: 80, destacado: true },
-      { nombre: "DE CARNE", desc: "Orden doradita con crema y queso", precio: 80, destacado: true },
-      { nombre: "AHOGADAS DE CARNE", desc: "Bañadas en salsa especial", precio: 85, destacado: true },
-      { nombre: "COMBINADAS", desc: "Mezcla de tus ingredientes favoritos", precio: 85, destacado: true }
+      { nombre: "POLLO", desc: "Con lechuga, crema, queso, aguacate y jitomate", precio: 75, destacado: true, ingredientes: ["Lechuga", "Crema", "Queso", "Aguacate", "Jitomate"] },
+      { nombre: "QUESO", desc: "Con lechuga, crema, queso, aguacate y jitomate", precio: 75, destacado: true, ingredientes: ["Lechuga", "Crema", "Queso", "Aguacate", "Jitomate"] },
+      { nombre: "AHOGADAS DE POLLO", desc: "Bañadas en salsa con lechuga, crema, queso, aguacate y jitomate", precio: 80, destacado: true, ingredientes: ["Lechuga", "Crema", "Queso", "Aguacate", "Jitomate"] },
+      { nombre: "AHOGADAS DE QUESO", desc: "Bañadas en salsa con lechuga, crema, queso, aguacate y jitomate", precio: 80, destacado: true, ingredientes: ["Lechuga", "Crema", "Queso", "Aguacate", "Jitomate"] },
+      { nombre: "CARNE", desc: "Con lechuga, crema, queso, aguacate y jitomate", precio: 80, destacado: true, ingredientes: ["Lechuga", "Crema", "Queso", "Aguacate", "Jitomate"] },
+      { nombre: "AHOGADAS DE CARNE", desc: "Bañadas en salsa con lechuga, crema, queso, aguacate y jitomate", precio: 85, destacado: true, ingredientes: ["Lechuga", "Crema", "Queso", "Aguacate", "Jitomate"] },
+      { nombre: "COMBINADAS", desc: "Con lechuga, crema, queso, aguacate y jitomate", precio: 85, destacado: true, ingredientes: ["Lechuga", "Crema", "Queso", "Aguacate", "Jitomate"] }
     ]
   },
   {
@@ -57,8 +59,8 @@ const seccionesMenu = [
     esPozole: true,
     fotos: ["imagenes.jpg/pozole.jpg"],
     items: [
-      { nombre: "PARA COMER EN LOCAL", desc: "Incluye rábano, lechuga, salsa de árbol, 4 tostadas, orégano, cebolla y limón", precio: 110, destacado: true },
-      { nombre: "PARA LLEVAR", desc: "Incluye rábano, lechuga, salsa de árbol, 4 tostadas, orégano, cebolla y limón", precio: 120, destacado: true }
+      { nombre: "PARA COMER EN LOCAL", desc: "Incluye rábano, lechuga, salsa de árbol, 4 tostadas, orégano, cebolla y limón", precio: 110, destacado: true, ingredientes: ["Rábano", "Lechuga", "Salsa de árbol", "4 Tostadas", "Orégano", "Cebolla", "Limón"] },
+      { nombre: "PARA LLEVAR", desc: "Incluye rábano, lechuga, salsa de árbol, 4 tostadas, orégano, cebolla y limón", precio: 120, destacado: true, ingredientes: ["Rábano", "Lechuga", "Salsa de árbol", "4 Tostadas", "Orégano", "Cebolla", "Limón"] }
     ]
   },
   {
@@ -74,7 +76,8 @@ const seccionesMenu = [
   }
 ];
 let currentIndex = 0;
-let cuenta = {};
+let cuenta = [];
+let platilloSeleccionadoModal = null;
 
 const hojaMenu = document.getElementById("hojaMenu");
 const tituloSeccion = document.getElementById("tituloSeccion");
@@ -86,21 +89,69 @@ const prevBtn = document.getElementById("prevPage");
 const nextBtn = document.getElementById("nextPage");
 const pageIndicator = document.getElementById("pageIndicator");
 
-function sumarPlatillo(clave, nombreMostrar, precio) {
-  if (!cuenta[clave]) {
-    cuenta[clave] = { nombre: nombreMostrar, precio: precio, cantidad: 1 };
+function obtenerEtiquetaReal(secIndex, itemIndex) {
+  const sec = seccionesMenu[secIndex];
+  const item = sec.items[itemIndex];
+  let subtituloActual = "";
+  for (let i = 0; i <= itemIndex; i++) {
+    if (sec.items[i].subtitulo) {
+      subtituloActual = sec.items[i].subtitulo;
+    }
+  }
+  const grupo = subtituloActual || sec.titulo;
+  return `${grupo}: ${item.nombre}`;
+}
+
+function abrirModalOAgregar(secIndex, itemIndex) {
+  const sec = seccionesMenu[secIndex];
+  const item = sec.items[itemIndex];
+  const etiqueta = obtenerEtiquetaReal(secIndex, itemIndex);
+
+  if (!item.ingredientes || item.ingredientes.length === 0) {
+    agregarDirectoACuenta(etiqueta, item.precio, "");
+    return;
+  }
+
+  platilloSeleccionadoModal = {
+    etiqueta: etiqueta,
+    nombre: item.nombre,
+    precio: item.precio,
+    ingredientes: item.ingredientes
+  };
+
+  document.getElementById("modalPlatilloNombre").textContent = item.nombre;
+  document.getElementById("modalPlatilloPrecio").textContent = `$${item.precio}`;
+  document.getElementById("notaExtraInput").value = "";
+
+  const listaCheck = document.getElementById("listaCheckboxes");
+  listaCheck.innerHTML = item.ingredientes.map(ing => `
+    <label class="check-item">
+      <input type="checkbox" value="${ing}" checked />
+      <span>${ing}</span>
+    </label>
+  `).join("");
+
+  document.getElementById("ingredientesModal").classList.remove("hidden");
+}
+
+function agregarDirectoACuenta(etiqueta, precio, detalleExtra) {
+  const existente = cuenta.find(i => i.etiqueta === etiqueta && i.detalle === detalleExtra);
+  if (existente) {
+    existente.cantidad += 1;
   } else {
-    cuenta[clave].cantidad += 1;
+    cuenta.push({ etiqueta, precio, detalle: detalleExtra, cantidad: 1 });
   }
   actualizarBarraCalculadora();
   renderPagina(currentIndex, false);
 }
 
-function restarPlatillo(clave) {
-  if (!cuenta[clave]) return;
-  cuenta[clave].cantidad -= 1;
-  if (cuenta[clave].cantidad <= 0) {
-    delete cuenta[clave];
+function restarPlatillo(etiqueta) {
+  for (let i = cuenta.length - 1; i >= 0; i--) {
+    if (cuenta[i].etiqueta === etiqueta) {
+      cuenta[i].cantidad -= 1;
+      if (cuenta[i].cantidad <= 0) cuenta.splice(i, 1);
+      break;
+    }
   }
   actualizarBarraCalculadora();
   renderPagina(currentIndex, false);
@@ -109,9 +160,8 @@ function restarPlatillo(clave) {
 function actualizarBarraCalculadora() {
   const calcBar = document.getElementById("calcBar");
   const generalBox = document.getElementById("whatsappGeneralBox");
-  const items = Object.values(cuenta);
-  const totalPiezas = items.reduce((acc, i) => acc + i.cantidad, 0);
-  const totalDinero = items.reduce((acc, i) => acc + (i.precio * i.cantidad), 0);
+  const totalPiezas = cuenta.reduce((acc, i) => acc + i.cantidad, 0);
+  const totalDinero = cuenta.reduce((acc, i) => acc + (i.precio * i.cantidad), 0);
 
   if (totalPiezas === 0) {
     calcBar.classList.add("hidden");
@@ -136,23 +186,17 @@ function renderPagina(index, animar = true) {
 
   tabs.forEach((btn, i) => {
     btn.classList.toggle("active", i === index);
-    if (i === index) {
-      btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-    }
+    if (i === index) btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
   });
 
   tituloSeccion.textContent = sec.titulo;
 
   if (sec.esPozole) {
-    const diaSemana = new Date().getDay();
-    const esDiaDePozole = [4, 5, 6].includes(diaSemana);
-    if (esDiaDePozole) {
-      avisoSeccion.textContent = "🟢 ¡DISPONIBLE HOY! (Jueves, Viernes y Sábado)";
-      avisoSeccion.className = "aviso-seccion disponible-hoy";
-    } else {
-      avisoSeccion.textContent = "📅 SOLAMENTE JUEVES, VIERNES Y SÁBADO";
-      avisoSeccion.className = "aviso-seccion";
-    }
+    const esDiaDePozole = [4, 5, 6].includes(new Date().getDay());
+    avisoSeccion.textContent = esDiaDePozole
+      ? "🟢 ¡DISPONIBLE HOY! (Jueves, Viernes y Sábado)"
+      : "📅 SOLAMENTE JUEVES, VIERNES Y SÁBADO";
+    avisoSeccion.className = esDiaDePozole ? "aviso-seccion disponible-hoy" : "aviso-seccion";
     avisoSeccion.classList.remove("hidden");
   } else if (sec.aviso) {
     avisoSeccion.textContent = sec.aviso;
@@ -167,13 +211,10 @@ function renderPagina(index, animar = true) {
     .map(src => `<img src="${src}" alt="${sec.titulo}" onerror="this.style.display='none'" />`)
     .join("");
 
-  listaPlatillos.innerHTML = sec.items.map(item => {
-    if (item.subtitulo) {
-      return `<div class="subcategoria-titulo">${item.subtitulo}</div>`;
-    }
-    const clave = `${sec.id}_${item.nombre}`;
-    const nombreEtiqueta = `${sec.titulo}: ${item.nombre}`;
-    const cantActual = cuenta[clave] ? cuenta[clave].cantidad : 0;
+  listaPlatillos.innerHTML = sec.items.map((item, itemIdx) => {
+    if (item.subtitulo) return `<div class="subcategoria-titulo">${item.subtitulo}</div>`;
+    const etiqueta = obtenerEtiquetaReal(index, itemIdx);
+    const cantActual = cuenta.filter(c => c.etiqueta === etiqueta).reduce((s, c) => s + c.cantidad, 0);
 
     return `
       <div class="item-fila">
@@ -186,8 +227,8 @@ function renderPagina(index, animar = true) {
           <span class="item-puntos"></span>
           <div class="precio-accion-wrap">
             <span class="item-precio">$${item.precio}</span>
-            ${cantActual > 0 ? `<button type="button" class="btn-restar-discreto" onclick="restarPlatillo('${clave}')" title="Quitar uno">-</button>` : ""}
-            <button type="button" class="btn-sumar-discreto" onclick="sumarPlatillo('${clave}', '${nombreEtiqueta}', ${item.precio})" title="Sumar a mi cuenta">+</button>
+            ${cantActual > 0 ? `<button type="button" class="btn-restar-discreto" onclick="restarPlatillo('${etiqueta}')">-</button>` : ""}
+            <button type="button" class="btn-sumar-discreto" onclick="abrirModalOAgregar(${index}, ${itemIdx})">+</button>
           </div>
         </div>
         ${item.desc ? `<div class="item-desc">${item.desc}</div>` : ""}
@@ -200,40 +241,40 @@ function renderPagina(index, animar = true) {
   nextBtn.disabled = index === seccionesMenu.length - 1;
 }
 
-tabs.forEach((btn, idx) => {
-  btn.addEventListener("click", () => renderPagina(idx, true));
+document.getElementById("cerrarModalBtn").addEventListener("click", () => {
+  document.getElementById("ingredientesModal").classList.add("hidden");
 });
 
-prevBtn.addEventListener("click", () => {
-  if (currentIndex > 0) renderPagina(currentIndex - 1, true);
+document.getElementById("confirmarPlatilloBtn").addEventListener("click", () => {
+  if (!platilloSeleccionadoModal) return;
+  const checkboxes = document.querySelectorAll("#listaCheckboxes input[type='checkbox']");
+  const quitados = [];
+  checkboxes.forEach(cb => {
+    if (!cb.checked) quitados.push(`Sin ${cb.value}`);
+  });
+  const nota = document.getElementById("notaExtraInput").value.trim();
+  if (nota) quitados.push(nota);
+
+  agregarDirectoACuenta(platilloSeleccionadoModal.etiqueta, platilloSeleccionadoModal.precio, quitados.join(", "));
+  document.getElementById("ingredientesModal").classList.add("hidden");
 });
 
-nextBtn.addEventListener("click", () => {
-  if (currentIndex < seccionesMenu.length - 1) renderPagina(currentIndex + 1, true);
-});
+tabs.forEach((btn, idx) => btn.addEventListener("click", () => renderPagina(idx, true)));
+prevBtn.addEventListener("click", () => { if (currentIndex > 0) renderPagina(currentIndex - 1, true); });
+nextBtn.addEventListener("click", () => { if (currentIndex < seccionesMenu.length - 1) renderPagina(currentIndex + 1, true); });
 
 let touchStartX = 0;
-let touchEndX = 0;
-
-hojaMenu.addEventListener("touchstart", (e) => {
-  touchStartX = e.changedTouches[0].screenX;
-}, { passive: true });
-
+hojaMenu.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
 hojaMenu.addEventListener("touchend", (e) => {
-  touchEndX = e.changedTouches[0].screenX;
-  const diff = touchStartX - touchEndX;
+  const diff = touchStartX - e.changedTouches[0].screenX;
   if (Math.abs(diff) > 50) {
-    if (diff > 0 && currentIndex < seccionesMenu.length - 1) {
-      renderPagina(currentIndex + 1, true);
-    } else if (diff < 0 && currentIndex > 0) {
-      renderPagina(currentIndex - 1, true);
-    }
+    if (diff > 0 && currentIndex < seccionesMenu.length - 1) renderPagina(currentIndex + 1, true);
+    else if (diff < 0 && currentIndex > 0) renderPagina(currentIndex - 1, true);
   }
 }, { passive: true });
 
 renderPagina(0, false);
 
-// BOTONES DE WHATSAPP (NÚMERO OFICIAL: 525560915759)
 function abrirWhatsAppConMensaje(mensajeTexto) {
   const tel = "525560915759";
   const textoCodificado = encodeURIComponent(mensajeTexto);
@@ -246,18 +287,18 @@ document.getElementById("whatsappBtn").addEventListener("click", () => {
 });
 
 document.getElementById("enviarPedidoCalcBtn").addEventListener("click", () => {
-  const items = Object.values(cuenta);
-  const totalDinero = items.reduce((acc, i) => acc + (i.precio * i.cantidad), 0);
+  const totalDinero = cuenta.reduce((acc, i) => acc + (i.precio * i.cantidad), 0);
   let mensaje = "Buenas tardes me gustaria ordenar!!!!\n\n";
-  items.forEach(i => {
-    mensaje += `• ${i.cantidad}x ${i.nombre} ($${i.precio * i.cantidad})\n`;
+  cuenta.forEach(i => {
+    const extraTxt = i.detalle ? ` (${i.detalle})` : "";
+    mensaje += `• ${i.cantidad}x ${i.etiqueta}${extraTxt} — $${i.precio * i.cantidad}\n`;
   });
   mensaje += `\nTotal estimado: $${totalDinero}`;
   abrirWhatsAppConMensaje(mensaje);
 });
 
 document.getElementById("limpiarCuentaBtn").addEventListener("click", () => {
-  cuenta = {};
+  cuenta = [];
   actualizarBarraCalculadora();
   renderPagina(currentIndex, false);
 });
