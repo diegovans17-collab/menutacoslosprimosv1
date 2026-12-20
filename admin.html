@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Dueño - Tacos Los Primos</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #2b1d0e; color: #fdf8ef; padding: 18px 14px 40px; }
+    .container { max-width: 520px; margin: 0 auto; }
+    .login-box, .panel-box { background: #fdf8ef; color: #2b1d0e; border-radius: 20px; padding: 22px 18px; border: 3px solid #d4a338; }
+    h1 { font-size: 1.25rem; color: #c62828; text-align: center; margin-bottom: 6px; }
+    p.sub { font-size: 0.85rem; color: #6d5843; text-align: center; margin-bottom: 16px; }
+    input[type="password"] { width: 100%; padding: 12px; font-size: 1.4rem; text-align: center; letter-spacing: 8px; border-radius: 12px; border: 2px solid #d4a338; margin-bottom: 12px; }
+    .btn-entrar { width: 100%; background: #1b6b3a; color: #fff; border: none; padding: 14px; border-radius: 12px; font-weight: 800; font-size: 1rem; cursor: pointer; }
+    .cat-title { background: #f57c00; color: #fff; padding: 8px 12px; border-radius: 10px; font-size: 0.85rem; font-weight: 800; margin: 16px 0 8px; text-transform: uppercase; }
+    .item-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 6px; border-bottom: 1px dashed #d7c3a8; gap: 10px; }
+    .item-name { font-size: 0.9rem; font-weight: 700; }
+    .toggle-btn { padding: 8px 14px; border-radius: 20px; border: none; font-weight: 800; font-size: 0.78rem; cursor: pointer; min-width: 122px; }
+    .disponible { background: #e8f5e9; color: #1b6b3a; border: 2px solid #1b6b3a; }
+    .agotado { background: #ffebee; color: #c62828; border: 2px solid #c62828; }
+    .estado-nube { text-align: center; font-size: 0.8rem; font-weight: 700; color: #1b6b3a; margin-bottom: 10px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="loginBox" class="login-box">
+      <h1>🔒 Panel del Dueño</h1>
+      <p class="sub">Tacos Los Primos • Control de Disponibilidad</p>
+      <input type="password" id="pinInput" maxlength="6" placeholder="••••" inputmode="numeric" />
+      <button type="button" id="btnEntrar" class="btn-entrar">Entrar al Control</button>
+    </div>
+
+    <div id="panelBox" class="panel-box hidden">
+      <h1>🌮 Disponibilidad en Vivo</h1>
+      <p class="sub">Toca un platillo para marcarlo Agotado o Disponible</p>
+      <div id="estadoNube" class="estado-nube">🟢 Conectado</div>
+      <div id="listaAdmin"></div>
+    </div>
+  </div>
+
+  <script>
+    const PIN_SECRETO = "2312";
+    const DB_URL = ["https://", "tacos-los-primos-default-rtdb", ".firebaseio.com", "/agotados.json"].join("");
+
+    const catalogoAdmin = [
+      { cat: "Tacos y Extras", items: [
+        { id: "tacos_BISTEC", nombre: "Taco de Bistec" },
+        { id: "tacos_CAMPECHANO", nombre: "Taco Campechano" },
+        { id: "tacos_LONGANIZA", nombre: "Taco de Longaniza" },
+        { id: "tacos_CECINA", nombre: "Taco de Cecina" },
+        { id: "tacos_ENCHILADA", nombre: "Taco de Enchilada" },
+        { id: "tacos_PECHUGA", nombre: "Taco de Pechuga" },
+        { id: "tacos_ARRACHERA", nombre: "Taco de Arrachera" },
+        { id: "tacos_QUESO", nombre: "Extra de Queso" },
+        { id: "tacos_UNICEL", nombre: "Unicel para llevar" }
+      ]},
+      { cat: "Chilaquiles y Enchiladas", items: [
+        { id: "chilaquiles_CON POLLO", nombre: "Chilaquiles con Pollo" },
+        { id: "chilaquiles_CON HUEVO", nombre: "Chilaquiles con Huevo" },
+        { id: "chilaquiles_CON BISTEC", nombre: "Chilaquiles con Bistec" },
+        { id: "chilaquiles_CON LONGANIZA", nombre: "Chilaquiles con Longaniza" },
+        { id: "chilaquiles_DE POLLO", nombre: "Enchiladas Verdes de Pollo" }
+      ]},
+      { cat: "Tacos Dorados y Flautas", items: [
+        { id: "dorados_RICOS TACOS DORADOS_POLLO", nombre: "Tacos Dorados de Pollo" },
+        { id: "dorados_RICOS TACOS DORADOS_QUESO", nombre: "Tacos Dorados de Queso" },
+        { id: "dorados_RICOS TACOS DORADOS_CARNE", nombre: "Tacos Dorados de Carne" },
+        { id: "dorados_RICOS TACOS DORADOS_COMBINADA", nombre: "Tacos Dorados Combinada" },
+        { id: "dorados_FLAUTAS_POLLO", nombre: "Flautas de Pollo" },
+        { id: "dorados_FLAUTAS_QUESO", nombre: "Flautas de Queso" },
+        { id: "dorados_FLAUTAS_AHOGADAS DE POLLO", nombre: "Flautas Ahogadas de Pollo" },
+        { id: "dorados_FLAUTAS_AHOGADAS DE QUESO", nombre: "Flautas Ahogadas de Queso" },
+        { id: "dorados_FLAUTAS_CARNE", nombre: "Flautas de Carne" },
+        { id: "dorados_FLAUTAS_AHOGADAS DE CARNE", nombre: "Flautas Ahogadas de Carne" },
+        { id: "dorados_FLAUTAS_COMBINADAS", nombre: "Flautas Combinadas" }
+      ]},
+      { cat: "Pozole de Puerco", items: [
+        { id: "pozole_PARA COMER EN LOCAL", nombre: "Pozole (Comer en local)" },
+        { id: "pozole_PARA LLEVAR", nombre: "Pozole (Para llevar)" }
+      ]},
+      { cat: "Bebidas", items: [
+        { id: "bebidas_REFRESCO JARRITO", nombre: "Refresco Jarrito" },
+        { id: "bebidas_COCA-COLA", nombre: "Coca-Cola" },
+        { id: "bebidas_AGUAS DE SABOR", nombre: "Aguas de Sabor" }
+      ]}
+    ];
+
+    let estadoAgotados = {};
+
+    document.getElementById("btnEntrar").addEventListener("click", () => {
+      if (document.getElementById("pinInput").value === PIN_SECRETO) {
+        document.getElementById("loginBox").classList.add("hidden");
+        document.getElementById("panelBox").classList.remove("hidden");
+        cargarEstado();
+      } else {
+        alert("PIN incorrecto");
+      }
+    });
+
+    async function cargarEstado() {
+      dibujarPanel();
+      try {
+        const res = await fetch(DB_URL);
+        estadoAgotados = (await res.json()) || {};
+        dibujarPanel();
+      } catch (e) {
+        document.getElementById("estadoNube").textContent = "⚠️ Error de conexión con Firebase";
+      }
+    }
+
+    async function alternarPlatillo(id) {
+      if (estadoAgotados[id]) {
+        delete estadoAgotados[id];
+      } else {
+        estadoAgotados[id] = true;
+      }
+      dibujarPanel();
+      document.getElementById("estadoNube").textContent = "⏳ Guardando...";
+      await fetch(DB_URL, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(estadoAgotados)
+      });
+      document.getElementById("estadoNube").textContent = "🟢 ¡Actualizado para todos!";
+    }
+
+    function dibujarPanel() {
+      const cont = document.getElementById("listaAdmin");
+      cont.innerHTML = catalogoAdmin.map(grupo => `
+        <div class="cat-title">${grupo.cat}</div>
+        ${grupo.items.map(it => {
+          const isAgotado = !!estadoAgotados[it.id];
+          return `
+            <div class="item-row">
+              <span class="item-name">${it.nombre}</span>
+              <button type="button" class="toggle-btn ${isAgotado ? 'agotado' : 'disponible'}" onclick="alternarPlatillo('${it.id}')">
+                ${isAgotado ? '🔴 AGOTADO' : '🟢 DISPONIBLE'}
+              </button>
+            </div>
+          `;
+        }).join("")}
+      `).join("");
+    }
+  </script>
+</body>
+</html>
