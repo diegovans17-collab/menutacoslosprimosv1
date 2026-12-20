@@ -55,12 +55,26 @@ const seccionesMenu = [
   },
   {
     id: "pozole",
-    titulo: "Pozole",
+    titulo: "Pozole de Puerco",
     esPozole: true,
     fotos: ["imagenes.jpg/pozole.jpg"],
     items: [
-      { nombre: "PARA COMER EN LOCAL", desc: "Incluye rábano, lechuga, salsa de árbol, 4 tostadas, orégano, cebolla y limón", precio: 110, destacado: true, ingredientes: ["Rábano", "Lechuga", "Salsa de árbol", "4 Tostadas", "Orégano", "Cebolla", "Limón"] },
-      { nombre: "PARA LLEVAR", desc: "Incluye rábano, lechuga, salsa de árbol, 4 tostadas, orégano, cebolla y limón", precio: 120, destacado: true, ingredientes: ["Rábano", "Lechuga", "Salsa de árbol", "4 Tostadas", "Orégano", "Cebolla", "Limón"] }
+      {
+        nombre: "PARA COMER EN LOCAL",
+        desc: "Maciza o Surtida • Incluye rábano, lechuga, salsa de árbol, 4 tostadas, orégano, cebolla y limón",
+        precio: 110,
+        destacado: true,
+        opciones: ["Maciza", "Surtida"],
+        ingredientes: ["Rábano", "Lechuga", "Salsa de árbol", "4 Tostadas", "Orégano", "Cebolla", "Limón"]
+      },
+      {
+        nombre: "PARA LLEVAR",
+        desc: "Maciza o Surtida • Incluye rábano, lechuga, salsa de árbol, 4 tostadas, orégano, cebolla y limón",
+        precio: 120,
+        destacado: true,
+        opciones: ["Maciza", "Surtida"],
+        ingredientes: ["Rábano", "Lechuga", "Salsa de árbol", "4 Tostadas", "Orégano", "Cebolla", "Limón"]
+      }
     ]
   },
   {
@@ -78,6 +92,9 @@ const seccionesMenu = [
 let currentIndex = 0;
 let cuenta = [];
 let platilloSeleccionadoModal = null;
+let modoEntrega = "recoger";
+let propinaSeleccionada = 0;
+let platillosAgotados = {};
 
 const hojaMenu = document.getElementById("hojaMenu");
 const tituloSeccion = document.getElementById("tituloSeccion");
@@ -107,7 +124,7 @@ function abrirModalOAgregar(secIndex, itemIndex) {
   const item = sec.items[itemIndex];
   const etiqueta = obtenerEtiquetaReal(secIndex, itemIndex);
 
-  if (!item.ingredientes || item.ingredientes.length === 0) {
+  if ((!item.ingredientes || item.ingredientes.length === 0) && (!item.opciones || item.opciones.length === 0)) {
     agregarDirectoACuenta(etiqueta, item.precio, "");
     return;
   }
@@ -116,7 +133,8 @@ function abrirModalOAgregar(secIndex, itemIndex) {
     etiqueta: etiqueta,
     nombre: item.nombre,
     precio: item.precio,
-    ingredientes: item.ingredientes
+    opciones: item.opciones || [],
+    ingredientes: item.ingredientes || []
   };
 
   document.getElementById("modalPlatilloNombre").textContent = item.nombre;
@@ -124,13 +142,27 @@ function abrirModalOAgregar(secIndex, itemIndex) {
   document.getElementById("notaExtraInput").value = "";
 
   const listaCheck = document.getElementById("listaCheckboxes");
-  listaCheck.innerHTML = item.ingredientes.map(ing => `
+  let htmlContenido = "";
+
+  if (item.opciones && item.opciones.length > 0) {
+    htmlContenido += `<div style="grid-column: 1 / -1; font-size: 0.78rem; font-weight: 800; color: var(--rojo-titulo); margin-top: 2px;">Elige el tipo de carne:</div>`;
+    htmlContenido += item.opciones.map((op, i) => `
+      <label class="check-item" style="border-color: var(--dorado);">
+        <input type="radio" name="opcionCarne" value="${op}" ${i === 0 ? "checked" : ""} />
+        <span>${op}</span>
+      </label>
+    `).join("");
+    htmlContenido += `<div style="grid-column: 1 / -1; font-size: 0.78rem; font-weight: 700; color: var(--texto-suave); margin-top: 6px;">Verduras y complementos:</div>`;
+  }
+
+  htmlContenido += item.ingredientes.map(ing => `
     <label class="check-item">
       <input type="checkbox" value="${ing}" checked />
       <span>${ing}</span>
     </label>
   `).join("");
 
+  listaCheck.innerHTML = htmlContenido;
   document.getElementById("ingredientesModal").classList.remove("hidden");
 }
 
@@ -211,24 +243,32 @@ function renderPagina(index, animar = true) {
     .map(src => `<img src="${src}" alt="${sec.titulo}" onerror="this.style.display='none'" />`)
     .join("");
 
+  let subtituloEnCurso = "";
   listaPlatillos.innerHTML = sec.items.map((item, itemIdx) => {
-    if (item.subtitulo) return `<div class="subcategoria-titulo">${item.subtitulo}</div>`;
+    if (item.subtitulo) {
+      subtituloEnCurso = item.subtitulo;
+      return `<div class="subcategoria-titulo">${item.subtitulo}</div>`;
+    }
     const etiqueta = obtenerEtiquetaReal(index, itemIdx);
+    const claveDb = sec.id === "dorados" && subtituloEnCurso
+      ? `${sec.id}_${subtituloEnCurso}_${item.nombre}`
+      : `${sec.id}_${item.nombre}`;
+    const estaAgotado = !!platillosAgotados[claveDb];
     const cantActual = cuenta.filter(c => c.etiqueta === etiqueta).reduce((s, c) => s + c.cantidad, 0);
 
     return `
-      <div class="item-fila">
+      <div class="item-fila ${estaAgotado ? 'agotado-item' : ''}">
         <div class="item-linea-principal">
           <div class="item-nombre-wrap">
             <span class="item-nombre">${item.nombre}</span>
-            ${item.destacado ? `<span class="sello-destacado">★ Destacado</span>` : ""}
+            ${estaAgotado ? `<span class="badge-agotado">Agotado</span>` : (item.destacado ? `<span class="sello-destacado">★ Destacado</span>` : "")}
             ${cantActual > 0 ? `<span class="badge-cantidad">x${cantActual}</span>` : ""}
           </div>
           <span class="item-puntos"></span>
           <div class="precio-accion-wrap">
             <span class="item-precio">$${item.precio}</span>
             ${cantActual > 0 ? `<button type="button" class="btn-restar-discreto" onclick="restarPlatillo('${etiqueta}')">-</button>` : ""}
-            <button type="button" class="btn-sumar-discreto" onclick="abrirModalOAgregar(${index}, ${itemIdx})">+</button>
+            <button type="button" class="btn-sumar-discreto" ${estaAgotado ? 'disabled' : ''} onclick="abrirModalOAgregar(${index}, ${itemIdx})">+</button>
           </div>
         </div>
         ${item.desc ? `<div class="item-desc">${item.desc}</div>` : ""}
@@ -240,22 +280,28 @@ function renderPagina(index, animar = true) {
   prevBtn.disabled = index === 0;
   nextBtn.disabled = index === seccionesMenu.length - 1;
 }
-
 document.getElementById("cerrarModalBtn").addEventListener("click", () => {
   document.getElementById("ingredientesModal").classList.add("hidden");
 });
 
 document.getElementById("confirmarPlatilloBtn").addEventListener("click", () => {
   if (!platilloSeleccionadoModal) return;
-  const checkboxes = document.querySelectorAll("#listaCheckboxes input[type='checkbox']");
-  const quitados = [];
-  checkboxes.forEach(cb => {
-    if (!cb.checked) quitados.push(`Sin ${cb.value}`);
-  });
-  const nota = document.getElementById("notaExtraInput").value.trim();
-  if (nota) quitados.push(nota);
 
-  agregarDirectoACuenta(platilloSeleccionadoModal.etiqueta, platilloSeleccionadoModal.precio, quitados.join(", "));
+  const detalles = [];
+  const radioSeleccionado = document.querySelector("input[name='opcionCarne']:checked");
+  if (radioSeleccionado) {
+    detalles.push(radioSeleccionado.value);
+  }
+
+  const checkboxes = document.querySelectorAll("#listaCheckboxes input[type='checkbox']");
+  checkboxes.forEach(cb => {
+    if (!cb.checked) detalles.push(`Sin ${cb.value}`);
+  });
+
+  const nota = document.getElementById("notaExtraInput").value.trim();
+  if (nota) detalles.push(nota);
+
+  agregarDirectoACuenta(platilloSeleccionadoModal.etiqueta, platilloSeleccionadoModal.precio, detalles.join(", "));
   document.getElementById("ingredientesModal").classList.add("hidden");
 });
 
@@ -275,6 +321,7 @@ hojaMenu.addEventListener("touchend", (e) => {
 
 renderPagina(0, false);
 
+// LÓGICA DE WHATSAPP Y FINALIZAR PEDIDO
 function abrirWhatsAppConMensaje(mensajeTexto) {
   const tel = "525560915759";
   const textoCodificado = encodeURIComponent(mensajeTexto);
@@ -286,14 +333,91 @@ document.getElementById("whatsappBtn").addEventListener("click", () => {
   abrirWhatsAppConMensaje("Buenas tardes me gustaria ordenar!!!!");
 });
 
+function calcularSubtotal() {
+  return cuenta.reduce((acc, i) => acc + (i.precio * i.cantidad), 0);
+}
+
+function actualizarTotalCheckout() {
+  const subtotal = calcularSubtotal();
+  const extraPropina = modoEntrega === "envio" ? propinaSeleccionada : 0;
+  const totalFinal = subtotal + extraPropina;
+  document.getElementById("checkoutSubtotal").textContent = `Subtotal: $${subtotal}`;
+  document.getElementById("checkoutTotalFinal").textContent = `$${totalFinal}`;
+}
+
 document.getElementById("enviarPedidoCalcBtn").addEventListener("click", () => {
-  const totalDinero = cuenta.reduce((acc, i) => acc + (i.precio * i.cantidad), 0);
+  actualizarTotalCheckout();
+  document.getElementById("checkoutModal").classList.remove("hidden");
+});
+
+document.getElementById("cerrarCheckoutBtn").addEventListener("click", () => {
+  document.getElementById("checkoutModal").classList.add("hidden");
+});
+
+document.getElementById("btnModoRecoger").addEventListener("click", () => {
+  modoEntrega = "recoger";
+  document.getElementById("btnModoRecoger").classList.add("active");
+  document.getElementById("btnModoEnvio").classList.remove("active");
+  document.getElementById("panelRecoger").classList.remove("hidden");
+  document.getElementById("panelEnvio").classList.add("hidden");
+  actualizarTotalCheckout();
+});
+
+document.getElementById("btnModoEnvio").addEventListener("click", () => {
+  modoEntrega = "envio";
+  document.getElementById("btnModoEnvio").classList.add("active");
+  document.getElementById("btnModoRecoger").classList.remove("active");
+  document.getElementById("panelEnvio").classList.remove("hidden");
+  document.getElementById("panelRecoger").classList.add("hidden");
+  actualizarTotalCheckout();
+});
+
+const propinaBtns = document.querySelectorAll(".propina-btn");
+const propinaCustomInput = document.getElementById("propinaCustomInput");
+
+propinaBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    propinaBtns.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    propinaCustomInput.value = "";
+    propinaSeleccionada = Number(btn.dataset.monto) || 0;
+    actualizarTotalCheckout();
+  });
+});
+
+propinaCustomInput.addEventListener("input", (e) => {
+  propinaBtns.forEach(b => b.classList.remove("active"));
+  const val = Math.max(0, Number(e.target.value) || 0);
+  propinaSeleccionada = val;
+  actualizarTotalCheckout();
+});
+
+document.getElementById("confirmarEnvioWhatsAppBtn").addEventListener("click", () => {
+  const subtotal = calcularSubtotal();
+  const extraPropina = modoEntrega === "envio" ? propinaSeleccionada : 0;
+  const totalFinal = subtotal + extraPropina;
+
   let mensaje = "Buenas tardes me gustaria ordenar!!!!\n\n";
   cuenta.forEach(i => {
     const extraTxt = i.detalle ? ` (${i.detalle})` : "";
     mensaje += `• ${i.cantidad}x ${i.etiqueta}${extraTxt} — $${i.precio * i.cantidad}\n`;
   });
-  mensaje += `\nTotal estimado: $${totalDinero}`;
+
+  mensaje += `\nSubtotal: $${subtotal}\n`;
+
+  if (modoEntrega === "recoger") {
+    const hora = document.getElementById("horaRecogerInput").value.trim() || "Lo antes posible";
+    mensaje += `🛍️ Modalidad: Recoger en local\n`;
+    mensaje += `⏰ Hora aproximada para recoger: ${hora}\n`;
+    mensaje += `\nTotal a pagar: $${totalFinal}`;
+  } else {
+    mensaje += `🛵 Modalidad: Envío a domicilio\n`;
+    mensaje += `💵 Propina: $${extraPropina}\n`;
+    mensaje += `\nTotal final: $${totalFinal}\n\n`;
+    mensaje += `📍 Favor de darnos la ubicación después de enviar este mensaje.`;
+  }
+
+  document.getElementById("checkoutModal").classList.add("hidden");
   abrirWhatsAppConMensaje(mensaje);
 });
 
@@ -302,3 +426,17 @@ document.getElementById("limpiarCuentaBtn").addEventListener("click", () => {
   actualizarBarraCalculadora();
   renderPagina(currentIndex, false);
 });
+
+// SINCRONIZACIÓN DE PLATILLOS AGOTADOS DESDE FIREBASE
+const FIREBASE_AGOTADOS_URL = ["https://", "tacos-los-primos-default-rtdb", ".firebaseio.com", "/agotados.json"].join("");
+
+async function sincronizarDisponibilidad() {
+  try {
+    const res = await fetch(FIREBASE_AGOTADOS_URL);
+    platillosAgotados = (await res.json()) || {};
+    renderPagina(currentIndex, false);
+  } catch (e) {}
+}
+
+sincronizarDisponibilidad();
+setInterval(sincronizarDisponibilidad, 15000);

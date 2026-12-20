@@ -56,7 +56,6 @@
         <p class="swipe-hint">Desliza para cambiar de página</p>
       </div>
     </main>
-
     <!-- BOTÓN GENERAL DE WHATSAPP -->
     <div id="whatsappGeneralBox" class="whatsapp-cta-box">
       <button id="whatsappBtn" type="button" class="btn-whatsapp-carta">
@@ -95,6 +94,53 @@
 
       <button id="confirmarPlatilloBtn" type="button" class="btn-confirmar-modal">
         Agregar a mi pedido
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL FINALIZAR PEDIDO (RECOGER O ENVÍO + PROPINA) -->
+  <div id="checkoutModal" class="modal-overlay hidden">
+    <div class="modal-sheet">
+      <div class="modal-sheet-header">
+        <div>
+          <h3>¿Cómo recibes tu pedido?</h3>
+          <span id="checkoutSubtotal" class="modal-precio">Subtotal: $0</span>
+        </div>
+        <button id="cerrarCheckoutBtn" type="button" class="btn-cerrar-modal">✕</button>
+      </div>
+
+      <!-- SELECTOR RECOGER VS ENVÍO -->
+      <div class="tipo-entrega-grid">
+        <button type="button" id="btnModoRecoger" class="modo-btn active">🛍️ Recoger en local</button>
+        <button type="button" id="btnModoEnvio" class="modo-btn">🛵 Envío a domicilio</button>
+      </div>
+
+      <!-- OPCIÓN A: RECOGER EN LOCAL -->
+      <div id="panelRecoger" class="panel-entrega">
+        <label class="modal-instruccion" for="horaRecogerInput">¿A qué hora aproximada pasarías por él?</label>
+        <input type="text" id="horaRecogerInput" class="nota-extra-input" placeholder="Ej. En 20 minutos, a las 2:30 pm..." />
+      </div>
+
+      <!-- OPCIÓN B: ENVÍO A DOMICILIO -->
+      <div id="panelEnvio" class="panel-entrega hidden">
+        <p class="modal-instruccion">Propina para el repartidor (opcional):</p>
+        <div class="propinas-grid">
+          <button type="button" class="propina-btn active" data-monto="0">$0</button>
+          <button type="button" class="propina-btn" data-monto="10">$10</button>
+          <button type="button" class="propina-btn" data-monto="15">$15</button>
+          <button type="button" class="propina-btn" data-monto="20">$20</button>
+        </div>
+        <input type="number" id="propinaCustomInput" class="nota-extra-input" min="0" placeholder="Otro monto de propina ($)" />
+        <p class="aviso-ubicacion-modal">📍 Después de enviar el mensaje en WhatsApp, te pediremos tu ubicación actual.</p>
+      </div>
+
+      <div class="checkout-total-box">
+        <span>Total final a pagar:</span>
+        <strong id="checkoutTotalFinal">$0</strong>
+      </div>
+
+      <button id="confirmarEnvioWhatsAppBtn" type="button" class="btn-confirmar-modal">
+        📲 Enviar Pedido por WhatsApp
       </button>
     </div>
   </div>
