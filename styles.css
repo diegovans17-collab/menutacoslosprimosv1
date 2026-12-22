@@ -669,3 +669,8 @@ body {
 }
 
 .hidden { display: none !important; }
+/* ESTADO AGOTADO EN TIEMPO REAL (PLATILLOS E INGREDIENTES) */
+.item-fila.agotado-item { opacity: 0.55; }
+.badge-agotado { font-size: 0.65rem; font-weight: 800; background: #c62828; color: #fff; padding: 2px 7px; border-radius: 6px; text-transform: uppercase; }
+.btn-sumar-discreto:disabled { background: #e0e0e0; border-color: #bdbdbd; color: #888; cursor: not-allowed; }
+.check-item.ing-agotado { opacity: 0.55; background: #ffebee; border-color: #ef9a9a; color: #c62828; text-decoration: line-through; cursor: not-allowed; }

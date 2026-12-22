@@ -8,7 +8,7 @@ const seccionesMenu = [
       { nombre: "BISTEC", desc: "(con papas y nopales)", precio: 35, destacado: true, ingredientes: ["Papas", "Nopales"] },
       { nombre: "CAMPECHANO", desc: "(con papas y nopales)", precio: 37, destacado: true, ingredientes: ["Papas", "Nopales"] },
       { nombre: "LONGANIZA", desc: "(con papas y nopales)", precio: 35, ingredientes: ["Papas", "Nopales"] },
-      { nombre: "CECINA", desc: "(con aguacate)", precio: 37, ingredientes: ["Aguacate"] },
+      { nombre: "CECINA", desc: "(con papas y nopales)", precio: 37, ingredientes: ["Papas", "Nopales"] },
       { nombre: "ENCHILADA", desc: "(con papas y nopales)", precio: 37, ingredientes: ["Papas", "Nopales"] },
       { nombre: "PECHUGA", desc: "(con papas y nopales)", precio: 37, ingredientes: ["Papas", "Nopales"] },
       { nombre: "ARRACHERA", desc: "(con papas y nopales)", precio: 37, destacado: true, ingredientes: ["Papas", "Nopales"] },
@@ -155,12 +155,15 @@ function abrirModalOAgregar(secIndex, itemIndex) {
     htmlContenido += `<div style="grid-column: 1 / -1; font-size: 0.78rem; font-weight: 700; color: var(--texto-suave); margin-top: 6px;">Verduras y complementos:</div>`;
   }
 
-  htmlContenido += item.ingredientes.map(ing => `
-    <label class="check-item">
-      <input type="checkbox" value="${ing}" checked />
-      <span>${ing}</span>
-    </label>
-  `).join("");
+  htmlContenido += item.ingredientes.map(ing => {
+    const ingAgotado = !!platillosAgotados[`ing_${ing}`];
+    return `
+      <label class="check-item ${ingAgotado ? 'ing-agotado' : ''}">
+        <input type="checkbox" value="${ing}" ${ingAgotado ? 'disabled' : 'checked'} />
+        <span>${ing}${ingAgotado ? ' (Agotado)' : ''}</span>
+      </label>
+    `;
+  }).join("");
 
   listaCheck.innerHTML = htmlContenido;
   document.getElementById("ingredientesModal").classList.remove("hidden");
@@ -295,7 +298,7 @@ document.getElementById("confirmarPlatilloBtn").addEventListener("click", () => 
 
   const checkboxes = document.querySelectorAll("#listaCheckboxes input[type='checkbox']");
   checkboxes.forEach(cb => {
-    if (!cb.checked) detalles.push(`Sin ${cb.value}`);
+    if (!cb.checked && !cb.disabled) detalles.push(`Sin ${cb.value}`);
   });
 
   const nota = document.getElementById("notaExtraInput").value.trim();
@@ -427,7 +430,7 @@ document.getElementById("limpiarCuentaBtn").addEventListener("click", () => {
   renderPagina(currentIndex, false);
 });
 
-// SINCRONIZACIÓN DE PLATILLOS AGOTADOS DESDE FIREBASE
+// SINCRONIZACIÓN DE PLATILLOS E INGREDIENTES AGOTADOS DESDE FIREBASE
 const FIREBASE_AGOTADOS_URL = ["https://", "tacos-los-primos-default-rtdb", ".firebaseio.com", "/agotados.json"].join("");
 
 async function sincronizarDisponibilidad() {
@@ -439,4 +442,4 @@ async function sincronizarDisponibilidad() {
 }
 
 sincronizarDisponibilidad();
-setInterval(sincronizarDisponibilidad, 15000);
+setInterval(sincronizarDisponibilidad, 10000);

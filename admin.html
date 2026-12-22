@@ -14,6 +14,7 @@
     input[type="password"] { width: 100%; padding: 12px; font-size: 1.4rem; text-align: center; letter-spacing: 8px; border-radius: 12px; border: 2px solid #d4a338; margin-bottom: 12px; }
     .btn-entrar { width: 100%; background: #1b6b3a; color: #fff; border: none; padding: 14px; border-radius: 12px; font-weight: 800; font-size: 1rem; cursor: pointer; }
     .cat-title { background: #f57c00; color: #fff; padding: 8px 12px; border-radius: 10px; font-size: 0.85rem; font-weight: 800; margin: 16px 0 8px; text-transform: uppercase; }
+    .cat-title.ing-cat { background: #1b6b3a; }
     .item-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 6px; border-bottom: 1px dashed #d7c3a8; gap: 10px; }
     .item-name { font-size: 0.9rem; font-weight: 700; }
     .toggle-btn { padding: 8px 14px; border-radius: 20px; border: none; font-weight: 800; font-size: 0.78rem; cursor: pointer; min-width: 122px; }
@@ -34,7 +35,7 @@
 
     <div id="panelBox" class="panel-box hidden">
       <h1>🌮 Disponibilidad en Vivo</h1>
-      <p class="sub">Toca un platillo para marcarlo Agotado o Disponible</p>
+      <p class="sub">Toca cualquier ingrediente o platillo para marcarlo Agotado o Disponible</p>
       <div id="estadoNube" class="estado-nube">🟢 Conectado</div>
       <div id="listaAdmin"></div>
     </div>
@@ -45,6 +46,18 @@
     const DB_URL = ["https://", "tacos-los-primos-default-rtdb", ".firebaseio.com", "/agotados.json"].join("");
 
     const catalogoAdmin = [
+      { cat: "🥬 Ingredientes y Guarniciones", esIngrediente: true, items: [
+        { id: "ing_Aguacate", nombre: "Aguacate" },
+        { id: "ing_Jitomate", nombre: "Jitomate" },
+        { id: "ing_Nopales", nombre: "Nopales" },
+        { id: "ing_Papas", nombre: "Papas" },
+        { id: "ing_Lechuga", nombre: "Lechuga" },
+        { id: "ing_Crema", nombre: "Crema" },
+        { id: "ing_Queso", nombre: "Queso" },
+        { id: "ing_Cebolla", nombre: "Cebolla" },
+        { id: "ing_Café", nombre: "Café (cortesía)" },
+        { id: "ing_Bolillo", nombre: "Bolillo (cortesía)" }
+      ]},
       { cat: "Tacos y Extras", items: [
         { id: "tacos_BISTEC", nombre: "Taco de Bistec" },
         { id: "tacos_CAMPECHANO", nombre: "Taco Campechano" },
@@ -129,7 +142,7 @@
     function dibujarPanel() {
       const cont = document.getElementById("listaAdmin");
       cont.innerHTML = catalogoAdmin.map(grupo => `
-        <div class="cat-title">${grupo.cat}</div>
+        <div class="cat-title ${grupo.esIngrediente ? 'ing-cat' : ''}">${grupo.cat}</div>
         ${grupo.items.map(it => {
           const isAgotado = !!estadoAgotados[it.id];
           return `
